@@ -1,3 +1,5 @@
 # BPM tutorial
 
-Interactive study material in English, Russian, Korean and Uzbek.
+Учебный сайт на английском, русском, корейском и узбекском. Откройте `docs/index.html` локально или включите GitHub Pages в **Settings → Pages → Deploy from a branch → main → /docs**.
+
+Публичная часть содержит интерактивные примеры, квизы и доску с готовым примером. Разбор своих задач требует серверной функции `netlify/functions/tutor.mjs` и переменных окружения на хостинге этой функции. GitHub Pages обслуживает только статические файлы. Ключи в репозитории не хранятся.

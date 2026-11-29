@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>BPM · Visual Operations</title>
+  <meta name="description" content="Business Process Management in moving pictures: flow, capacity, inventory, variability, lean, forecasting." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3l12 7v12l-12 7-12-7V10z' fill='%232a8be5'/><path d='M16 3l12 7-12 7-12-7z' fill='%238cc6f7'/></svg>" />
+  <script>document.documentElement.dataset.theme = 'light';</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l12 7v12l-12 7-12-7V10z" class="bm-r"/><path d="M4 10l12 7v12L4 22z" class="bm-l"/><path d="M16 3l12 7-12 7-12-7z" class="bm-t"/></svg>
+        <div>
+          <div class="brand__name">BPM</div>
+          <div class="brand__sub" id="brandSub"></div>
+        </div>
+      </a>
+      <div class="progress"><div class="progress__bar"><span id="progressFill"></span></div><span id="progressText"></span></div>
+      <nav class="tree" id="tree"></nav>
+      <div class="source" id="source"></div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="top-brand" href="#/home">BPM</a>
+        <div class="trail" id="trail"></div>
+        <div class="langs" id="langs"></div>
+      </header>
+
+      <section class="course-home" id="home" hidden></section>
+      <section class="workspace" id="workspace" hidden>
+        <div class="stage-col">
+          <div class="stage panel">
+            <div class="stage__head">
+              <span class="chip" id="kind"></span>
+              <span class="stage__label" id="stageLabel"></span>
+              <button type="button" class="focus-btn" id="focusBtn"></button>
+            </div>
+            <div class="scene-scroll"><svg class="scene" id="scene" role="img"></svg></div>
+            <div id="symbolFocus" class="symbol-focus" hidden aria-live="polite"></div>
+            <div class="player">
+              <button class="pbtn" id="restartBtn" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg></button>
+              <button class="pbtn pbtn--main" id="playBtn" title="Play / Pause (Space)">
+                <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z"/></svg>
+                <svg viewBox="0 0 24 24" class="i-pause"><path d="M8 5v14M16 5v14"/></svg>
+              </button>
+              <input type="range" class="scrub" id="scrub" min="0" max="1000" value="0" aria-label="Timeline" />
+              <div class="speeds" id="speeds"></div>
+            </div>
+          </div>
+          <ol class="rail" id="rail"></ol>
+          <details class="scene-photo panel" id="scenePhoto" hidden><summary id="photoLabel"></summary><div class="photo-frame" id="photoFrame"><img id="photoImage" alt="" loading="lazy"><span id="photoMover" class="photo-mover" aria-hidden="true"></span></div><p class="photo-caption" id="photoCaption" hidden></p></details>
+        </div>
+
+        <article class="card panel">
+          <div class="card__count" id="count"></div>
+          <h1 class="card__title" id="title"></h1>
+          <div class="lesson-tools" id="lessonTools"></div>
+          <div class="card__body" id="body"></div>
+          <div id="coachStep" class="coach-step" hidden></div>
+          <div class="task" id="task"></div>
+          <div class="note" id="note"></div>
+          <div class="stepper">
+            <button class="btn" id="prevBtn"></button>
+            <div class="dots" id="dots"></div>
+            <button class="btn btn--primary" id="nextBtn"></button>
+          </div>
+          <div class="keys" id="keys"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="i18n/en.js"></script>
+  <script src="lessons.js"></script>
+  <script src="content/exam.js"></script>
+  <script src="content/ch01.js"></script>
+  <script src="content/ch02.js"></script>
+  <script src="content/ch03.js"></script>
+  <script src="content/ch04.js"></script>
+  <script src="content/ch05.js"></script>
+  <script src="content/ch06.js"></script>
+  <script src="content/ch07.js"></script>
+  <script src="content/ch08.js"></script>
+  <script src="content/ch09.js"></script>
+  <script src="content/ch10.js"></script>
+  <script src="content/fc.js"></script>
+  <script src="i18n/ru.js"></script>
+  <script src="i18n/ru/ch03.js"></script>
+  <script src="i18n/ko.js"></script>
+  <script src="i18n/uz.js"></script>
+  <script src="i18n/uz/ch03.js"></script>
+  <script src="i18n/ko/ch03.js"></script>
+  <script src="i18n/scenes.js"></script>
+  <script src="content/review.js"></script>
+  <script src="content/guides.js"></script>
+  <script src="content/appendices.js"></script>
+  <script src="content/plain-language.js"></script>
+  <script src="content/final.js"></script>
+  <script src="content/checkpoints.js"></script>
+  <script src="content/glossary.js"></script>
+  <script src="content/formula-workbook.js"></script>
+  <script src="content/photo-motion.js"></script>
+  <script src="content/learning-research.js"></script>
+  <script src="content/visual-study.js"></script>
+  <script src="i18n/lesson-titles.js"></script>
+  <script src="i18n/final-scenes.js"></script>
+  <script src="i18n/final-quizzes.js"></script>
+  <script src="i18n/ch06-text.js"></script>
+  <script src="i18n/ch06-scenes.js"></script>
+  <script src="i18n/glossary-inventory.js"></script>
+  <script src="tutor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
