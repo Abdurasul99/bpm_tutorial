@@ -585,7 +585,7 @@
         text: {
           label: 'Task: first unit out',
           body: [
-            'Illustrative: a line of <strong>4 stations</strong>, each needs <strong>2 minutes</strong> per unit. Units are moved between stations in transfer batches of <strong>5</strong>.',
+            'Illustrative: a line of <strong>4 stations</strong>, each needs <strong>2 minutes</strong> per unit. Units move in full transfer batches of <strong>5</strong>, including release from the last station.',
             '<strong>After how many minutes does the first finished unit leave the line?</strong> (Start: all stations empty, the first batch is ready at station 1.)',
           ],
           unit: 'min',

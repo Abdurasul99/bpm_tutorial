@@ -188,7 +188,7 @@
     steps: [
       {
         kind: 'concept',
-        objs: [...hospital(), ...weeks({ dim: (w) => w < 7 }), ...pads([7, 8, 9, 10]), ...[7, 8, 9, 10].map((w) => tag(w, '× ¼')), ghost(0, '?'), big('T = 4 {wk} window')],
+        objs: [...hospital(), ...weeks({ dim: (w) => w < 7 }), ...pads([7, 8, 9, 10]), ...[7, 8, 9, 10].map((w) => tag(w, '× ¼')), ghost(0, '?'), big('T = 4 {wk} · {fc_window}')],
         text: {
           label: 'Average away the noise',
           body: [
@@ -245,8 +245,8 @@
         objs: (t) => {
           const ph = t < 0.5 ? 0 : 1;
           return ph === 0
-            ? [...hospital(), ...weeks({ dim: (w) => w < 7 }), ...pads([7, 8, 9, 10]), ghost(401.25, '401.25'), big('min 383 ≤ ŷ ≤ max 419'), sub('MA stays inside the window')]
-            : [...hospital(), ...weeks({ dim: (w) => w < 7 }), ...pads([7, 8, 9, 10]), tag(7, '30 {wk} ago?', 'red'), ghost(401.25, '401.25'), big('{fc_old} = new? equal weight', 'red'), sub('→ weighted average (next lesson)')];
+            ? [...hospital(), ...weeks({ dim: (w) => w < 7 }), ...pads([7, 8, 9, 10]), ghost(401.25, '401.25'), big('min 383 ≤ ŷ ≤ max 419'), sub('{fc_inside}')]
+            : [...hospital(), ...weeks({ dim: (w) => w < 7 }), ...pads([7, 8, 9, 10]), tag(7, '30 {wk} {fc_ago}', 'red'), ghost(401.25, '401.25'), big('{fc_old} · {fc_equal}', 'red'), sub('→ {fc_nextWma}')];
         },
         text: {
           label: 'What a moving average cannot do',
@@ -441,7 +441,7 @@
     return [
       ...hospital(), ...weeks({ dim: (w) => w !== k }), ...objs,
       k === 11 ? ghost(F[11], F2(F[11])) : ghost(0, '?'),
-      big(k <= 1 ? 'ŷ1 = y1 = 333 (start)' : `${alpha}·${Y[k - 2]} + ${PL.F(1 - alpha, 1)}·${F2(F[k - 1])} = ${F2(F[k])}`),
+      big(k <= 1 ? 'ŷ1 = y1 = 333 ({fc_initial})' : `${alpha}·${Y[k - 2]} + ${PL.F(1 - alpha, 1)}·${F2(F[k - 1])} = ${F2(F[k])}`),
       sub(k <= 10 ? `W${k}: y = ${Y[k - 1]}, ŷ = ${F2(F[k])}` : `ŷ11 = ${F2(F[11])}`),
     ];
   }
@@ -453,7 +453,7 @@
     steps: [
       {
         kind: 'concept',
-        objs: [...hospital(), ...weeks({ dim: (w) => w < 10 }), { type: 'week', id: 'old', x: OLD[0], y: OLD[1], n: 370, per: 30, ghost: true, text: '{fc_old} 370' }, ghost(0, '?'), big('{fc_new} = mix of {fc_actual} + {fc_old}')],
+        objs: [...hospital(), ...weeks({ dim: (w) => w < 10 }), { type: 'week', id: 'old', x: OLD[0], y: OLD[1], n: 370, per: 30, ghost: true, text: '{fc_old} 370' }, ghost(0, '?'), big('{fc_new} = α × {fc_actual} + (1 − α) × {fc_old}')],
         text: {
           label: 'Only two crowds are needed',
           body: [
@@ -497,8 +497,8 @@
           return [
             ...hospital(), ...weeks({ dim: (w) => w > 1 }),
             { type: 'week', id: 'trav', x: 2, y: -1.7, n: 333, per: 30, ghost: true, text: 'ŷ1 = 333' },
-            big('start: ŷ1 = y1 = 333 ({fc_naive})'),
-            sub(`weight of start after 9 {wk}: 0.9⁹ = 0.39  ·  0.6⁹ = 0.01`, p > 0.5 ? 'red' : 'soft'),
+            big('{fc_initial}: ŷ1 = y1 = 333 ({fc_naive})'),
+            sub(`{fc_initialWeight} 9 {wk}: 0.9⁹ = 0.39  ·  0.6⁹ = 0.01`, p > 0.5 ? 'red' : 'soft'),
           ];
         },
         text: {
@@ -593,7 +593,7 @@
             { type: 'week', id: 'old', x: OLD[0], y: OLD[1], n: 370, per: 30, ghost: true, text: '{fc_old} 370', dim: ph === 0 },
             tag(10, ph === 0 ? 'α = 1' : 'α = 0', ph === 0 ? 'blue' : 'red'),
             ghost(f, F2(f)),
-            big(ph === 0 ? 'α = 1 → ŷ11 = 404 = {fc_naive}' : 'α = 0 → ŷ11 = 370 (frozen)', ph === 0 ? 'accent' : 'red'),
+            big(ph === 0 ? 'α = 1 → ŷ11 = 404 = {fc_naive}' : 'α = 0 → ŷ11 = 370 ({fc_frozen})', ph === 0 ? 'accent' : 'red'),
           ];
         },
         text: {
@@ -662,7 +662,7 @@
           return [
             ...hospital(),
             ...items.map(([lab, v], i) => ({ type: 'week', id: 's' + i, x: 2 + i * 2.4, y: -0.5, n: v, per: 30, ghost: true, label: lab, text: F2(v) })),
-            big('5 forecasts for week 11'),
+            big('{fc_five}'),
           ];
         },
         text: {

@@ -1072,13 +1072,19 @@
     $('kind').textContent = (T().kinds && T().kinds[kind]) || I18N.en.kinds[kind] || kind;
     $('kind').className = 'chip' + (kind === 'task' || kind === 'quiz' || kind === 'result' ? ' is-task' : '');
     const localized = hasStepTranslation(lesson, state.si);
+    const mixedLanguageNote = {
+      en: 'Some text is still in English',
+      ru: 'Часть текста пока на английском',
+      ko: '일부 내용은 아직 영어입니다',
+      uz: 'Matnning ayrim qismlari hali inglizcha',
+    }[state.lang];
     const paired = allLessons.find((item) => item.reviewOf === lesson.id);
     const original = lesson.reviewOf && allLessons.find((item) => item.id === lesson.reviewOf);
     const pages = lesson.pages || window.BPM_PAGES[lesson.part];
     const sourceLesson = st.source && allLessons.find((item) => item.id === st.source);
     $('lessonTools').innerHTML = [
       sourceLesson ? `<a href="#/${sourceLesson.id}/${st.sourceStep + 1}">${esc(lessonTitle(sourceLesson))}</a>` : '',
-      !localized ? `<span class="locale-notice">${esc(course('english'))}</span>` : '',
+      !localized ? `<span class="locale-notice">${esc(mixedLanguageNote)}</span>` : '',
       key === 'rop' || key === 'eoq' ? `<a href="#/stock-lab">${esc(window.BPM_STOCK_LAB.title[studyLang()])}</a>` : '',
       paired ? `<a href="#/${paired.id}/1">${esc(course('worked'))}</a>` : '',
       original ? `<a href="#/${original.id}/1">${esc(hasStepTranslation(original, 0) ? course('deep') : course('english'))}</a>` : '',
@@ -1234,7 +1240,10 @@
       const fb = quiz ? (saved.ok ? ui('quizRight') : ui('quizWrong') + (st.task.choices ? '' : ' ' + ui('rightAnswer') + ': ' + window.PL_FMT(st.task.answer, 3))) : (saved.ok ? ui('correct') :
         knownMistake(window.BPM_COACH[studyKey(lesson, state.si)]?.finalMisses, saved.number) || ui('wrong'));
       html += `<div class="task__fb ${saved.ok ? 'ok' : 'no'}">${esc(fb)}</div>`;
-      if (quiz && tx.explain) html += `<div class="task__explain">${tx.explain}</div>`;
+      if (quiz && tx.explain) {
+        const explained = state.lang === 'en' || T().lessons?.[lesson.id]?.steps?.[state.si]?.explain;
+        html += `<div class="task__explain" lang="${explained ? state.lang : 'en'}">${tx.explain}</div>`;
+      }
     }
     if (quiz) { const sc = quizScore(lesson); html += `<div class="task__progress">${esc(ui('score'))}: ${sc.ok} / ${sc.n}</div>`; }
     box.innerHTML = html;

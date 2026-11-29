@@ -385,7 +385,7 @@
         text: {
           label: 'Task: follow the trend',
           body: [
-            'Suppose door weights started at 80 kg and rose by 0.25 kg every day for 20 days (mean over the period 82.5 kg).',
+            'Suppose door weights start at 80 kg on day 0 and rise by 0.25 kg each day (mean over the period 82.5 kg).',
             '<strong>What weight does the trend predict for day 21?</strong>',
           ],
           unit: 'kg',

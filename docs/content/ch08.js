@@ -1035,7 +1035,7 @@
         },
       },
       {
-        kind: 'task', task: { answer: 97.7, tol: 0.25 },
+        kind: 'task', task: { answer: 97.8, tol: 0.25 },
         objs: [...qs('qa', 2, 0, { look: 'desk', arrive: 20, serve: 24, servers: 2, gap: 1.3, buffer: 4, scale: X(3), walk: 2.4, title: '2 {c8_csrs}, K = 4', sub: 'Pb 0.43% · Ii 0.16', seed: 6 }), bdg('q', -2.6, -3, 2.8, '$/{h} = ?', 'accent', true)],
         text: {
           label: 'Task: two agents, four hold slots',
